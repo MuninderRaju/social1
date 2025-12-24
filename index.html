@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Paper-2 Social Mock Test - Part 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8f5e9; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #2e7d32, #66bb6a); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #c8e6c9; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #a5d6a7; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #2e7d32; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #e8f5e9; border-color: #2e7d32; }
+        #submit-btn { width: 100%; padding: 15px; background: #2e7d32; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #2e7d32; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-2: Social Studies</h1>
+        <p>Part 1: సౌర కుటుంబం - భూమి - అక్షాంశాలు, రేఖాంశాలు | Geography</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #1b5e20; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">ప్రశ్నలు/Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #2e7d32;">Geography Part 1 Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "సౌర కుటుంబంలో 'నీలి గ్రహం' (Blue Planet) అని దేనిని పిలుస్తారు? | Which planet is called the Blue Planet?", options: ["శుక్రుడు | Venus", "మంగళుడు | Mars", "భూమి | Earth", "శని | Saturn"], correct: 2 },
+        { q: "భూమికి అత్యంత సమీపంలో ఉన్న నక్షత్రం ఏది? | Which is the nearest star to the Earth?", options: ["చంద్రుడు", "సూర్యుడు | Sun", "ప్రాక్సిమా సెంటారీ", "ధ్రువ నక్షత్రం"], correct: 1 },
+        { q: "భూమిని రెండు అర్ధభాగాలుగా విభజించే ఊహా రేఖ ఏది? | Which imaginary line divides the Earth into two halves?", options: ["మకర రేఖ", "కర్కట రేఖ", "భూమధ్య రేఖ | Equator", "గ్రీన్విచ్ రేఖ"], correct: 2 },
+        { q: "అత్యంత పెద్ద అక్షాంశం (Latitude) ఏది? | Which is the longest latitude?", options: ["ఆర్కిటిక్ వలయం", "మకర రేఖ", "భూమధ్య రేఖ | Equator", "దక్షిణ ధ్రువం"], correct: 2 },
+        { q: "భూమి తన చుట్టూ తాను తిరగడాన్ని ఏమంటారు? | What is the spinning of the Earth on its axis called?", options: ["పరిభ్రమణం | Revolution", "భ్రమణం | Rotation", "కక్ష్య", "వంపు"], correct: 1 },
+        { q: "పగలు మరియు రాత్రులు ఏర్పడటానికి కారణం? | Day and nights are caused due to?", options: ["భూ పరిభ్రమణం", "భూ భ్రమణం | Rotation", "గ్రహణం", "సూర్యుని కదలిక"], correct: 1 },
+        { q: "భూమి సూర్యుని చుట్టూ తిరగడానికి పట్టే సమయం? | Time taken for Earth to revolve around the Sun?", options: ["24 గంటలు", "365 1/4 రోజులు", "30 రోజులు", "366 రోజులు"], correct: 1 },
+        { q: "ఋతువులు ఏర్పడటానికి ప్రధాన కారణం? | Seasons are caused due to?", options: ["భూ భ్రమణం", "భూ పరిభ్రమణం | Revolution", "చంద్రుని కదలిక", "వాయు పీడనం"], correct: 1 },
+        { q: "భూమి అంతర్భాగంలో అత్యంత లోపలి పొర ఏది? | Which is the innermost layer of the Earth?", options: ["భూ పటలం | Crust", "భూ ప్రావారం | Mantle", "భూ కేంద్ర మండలం | Core", "శిలావరణం"], correct: 2 },
+        { q: "భూమి ఉపరితలంపై గల రాతి పొరను ఏమంటారు? | The rocky outermost layer of the Earth is called?", options: ["భూ పటలం | Crust", "కోర్", "మెంటల్", "మాగ్మా"], correct: 0 },
+        { q: "గ్రీన్విచ్ రేఖాంశం (0° Longitude) ఏ నగరం గుండా వెళుతుంది? | Through which city does the Prime Meridian pass?", options: ["న్యూయార్క్", "లండన్ | London", "పారిస్", "ఢిల్లీ"], correct: 1 },
+        { q: "అంతర్జాతీయ దినరేఖ (International Date Line) ఏ రేఖాంశాన్ని పిలుస్తారు? | Which longitude is called the International Date Line?", options: ["0°", "90°", "180°", "360°"], correct: 2 },
+        { q: "రెండు వరుస రేఖాంశాల మధ్య సమయ భేదం ఎంత? | Time difference between two consecutive longitudes?", options: ["1 నిమిషం", "4 నిమిషాలు", "15 నిమిషాలు", "1 గంట"], correct: 1 },
+        { q: "భారతీయ ప్రామాణిక కాలరేఖ (IST) ఏది? | Which is the Indian Standard Time longitude?", options: ["80° E", "82 1/2° E", "88° E", "90° E"], correct: 1 },
+        { q: "భూమికి సూర్యుడికి మధ్య దూరం అత్యధికంగా ఉన్న స్థితిని ఏమంటారు? | The point when Earth is farthest from the Sun?", options: ["అపహేళి | Aphelion", "పరిహేళి | Perihelion", "విషవత్తులు", "గ్రహణం"], correct: 0 },
+        { q: "సౌర కుటుంబంలో అత్యంత వేడిగా ఉండే గ్రహం? | Which is the hottest planet in the solar system?", options: ["బుధుడు", "శుక్రుడు | Venus", "మంగళుడు", "గురుడు"], correct: 1 },
+        { q: "భూమికి కవల గ్రహం (Earth's Twin) అని దేనిని పిలుస్తారు? | Which planet is known as Earth's Twin?", options: ["శుక్రుడు | Venus", "మంగళుడు", "శని", "నెప్ట్యూన్"], correct: 0 },
+        { q: "భూమిలో సిలికా మరియు అల్యూమినియం అధికంగా ఉండే పొర? | Layer of Earth rich in Silica and Aluminium?", options: ["Sial | సియాల్", "Sima", "Nife", "కోర్"], correct: 0 },
+        { q: "పగలు మరియు రాత్రులు సమానంగా ఉండే రోజులను ఏమంటారు? | Days when day and night are equal are called?", options: ["అయనాంతాలు", "విషవత్తులు | Equinoxes", "పరిహేళి", "గ్రహణాలు"], correct: 1 },
+        { q: "సూర్యుని చుట్టూ గ్రహాలు తిరిగే నిర్ణీత మార్గాన్ని ఏమంటారు? | The fixed path in which planets move around the Sun?", options: ["అక్షం", "కక్ష్య | Orbit", "వలయం", "రేఖ"], correct: 1 },
+        { q: "క్షితిజ సమాంతరంగా గీయబడిన ఊహా రేఖలను ఏమంటారు? | Imaginary horizontal lines on the globe are?", options: ["అక్షాంశాలు | Latitudes", "రేఖాంశాలు | Longitudes", "అక్షాలు", "ఏదీ కాదు"], correct: 0 },
+        { q: "మొత్తం అక్షాంశాల సంఖ్య ఎంత? | Total number of latitudes?", options: ["90", "180", "181", "360"], correct: 2 },
+        { q: "మొత్తం రేఖాంశాల సంఖ్య ఎంత? | Total number of longitudes?", options: ["180", "181", "360", "90"], correct: 2 },
+        { q: "భూమి తన అక్షంపై ఎన్ని డిగ్రీల వంపు కలిగి ఉంది? | At what angle is the Earth's axis tilted?", options: ["23 1/2°", "66 1/2°", "90°", "0°"], correct: 0 },
+        { q: "సూర్యకాంతి భూమిని చేరడానికి సుమారు ఎంత సమయం పడుతుంది? | How much time does sunlight take to reach Earth?", options: ["8 నిమిషాలు", "10 నిమిషాలు", "1 గంట", "5 నిమిషాలు"], correct: 0 },
+        { q: "అతిపెద్ద గ్రహం ఏది? | Which is the largest planet?", options: ["శని", "గురుడు | Jupiter", "భూమి", "శుక్రుడు"], correct: 1 },
+        { q: "సౌర కుటుంబంలో గ్రహాల సంఖ్య ఎంత? | Total number of planets in the solar system?", options: ["7", "8", "9", "10"], correct: 1 },
+        { q: "కర్కట రేఖ విలువ ఎంత? | Value of Tropic of Cancer?", options: ["23 1/2° S", "23 1/2° N", "66 1/2° N", "0°"], correct: 1 },
+        { q: "భూ కేంద్ర మండలంలో (Core) ప్రధానంగా ఉండే లోహాలు? | Main metals present in Earth's core?", options: ["సిలికా, మెగ్నీషియం", "నికెల్, ఇనుము (Nife)", "అల్యూమినియం, నికెల్", "ఇనుము, రాగి"], correct: 1 },
+        { q: "అత్యంత తక్కువ సాంద్రత కలిగిన గ్రహం (నీటిపై తేలగలదు)? | Planet with lowest density (can float on water)?", options: ["శని | Saturn", "మంగళుడు", "శుక్రుడు", "యూరనస్"], correct: 0 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q ${index + 1}:</strong> ${q.q}</p>
+                <p>మీ సమాధానం: ${userAns === -1 ? 'గుర్తించలేదు' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">సరైన సమాధానం: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
